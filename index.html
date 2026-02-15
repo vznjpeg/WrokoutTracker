@@ -2,109 +2,85 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BodyBuilder3000 - Workout Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>NotesSwipe - AI Note Management</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="stars"></div>
-
-    <main class="container">
+    <div class="app-container">
+        <!-- Header -->
         <header class="header">
-            <div class="logo">💪 BodyBuilder3000 💪</div>
-            <p class="tagline">Pump Iron, Track Progress, Become a Legend</p>
+            <div class="header-content">
+                <h1 class="app-title">NotesSwipe</h1>
+                <p class="app-subtitle">Organize with AI</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="stat-label">Kept</span>
+                    <span class="stat-value" id="keptCount">0</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="stat-label">Deleted</span>
+                    <span class="stat-value" id="deletedCount">0</span>
+                </div>
+            </div>
         </header>
 
-        <div class="content">
-            <!-- Add Workout Form -->
-            <section class="add-workout-section">
-                <h2>Add Your Beast Session</h2>
-                <form id="workoutForm" class="workout-form">
-                    <div class="form-group">
-                        <label for="exerciseName">Exercise Name</label>
-                        <input
-                            type="text"
-                            id="exerciseName"
-                            placeholder="e.g., Bench Press, Squats, Deadlifts"
-                            required
-                        >
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Swipe Cards Area -->
+            <div class="cards-container">
+                <div id="cardsStack" class="cards-stack">
+                    <!-- Cards will be dynamically inserted here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state hidden">
+                    <div class="empty-icon">📝</div>
+                    <h2>All Done!</h2>
+                    <p>You've reviewed all your notes</p>
+                    <button class="btn btn-primary" onclick="app.resetReview()">Review Again</button>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn btn-action btn-delete" id="btnDelete" onclick="app.deleteCard()">
+                    <span class="btn-icon">👎</span>
+                    <span class="btn-text">Delete</span>
+                </button>
+                <button class="btn btn-action btn-keep" id="btnKeep" onclick="app.keepCard()">
+                    <span class="btn-icon">👍</span>
+                    <span class="btn-text">Keep</span>
+                </button>
+            </div>
+
+            <!-- Import Notes Section -->
+            <div class="import-section">
+                <h3>Import Notes</h3>
+                <div class="import-options">
+                    <button class="btn btn-secondary" onclick="app.importDemo()">Load Demo Notes</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">Import from File</button>
+                    <input type="file" id="fileInput" accept=".txt,.json" style="display: none;" onchange="app.handleFileImport(event)">
+                </div>
+            </div>
+
+            <!-- Stats & History -->
+            <div class="stats-section">
+                <h3>Session Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="totalReviewed">0</div>
+                        <div class="stat-name">Reviewed</div>
                     </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="sets">Sets</label>
-                            <input
-                                type="number"
-                                id="sets"
-                                min="1"
-                                value="3"
-                                required
-                            >
-                        </div>
-                        <div class="form-group">
-                            <label for="reps">Reps</label>
-                            <input
-                                type="number"
-                                id="reps"
-                                min="1"
-                                value="10"
-                                required
-                            >
-                        </div>
-                        <div class="form-group">
-                            <label for="weight">Weight (lbs)</label>
-                            <input
-                                type="number"
-                                id="weight"
-                                min="0"
-                                step="2.5"
-                                placeholder="Optional"
-                            >
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">🚀 CRUSH IT!</button>
-                </form>
-            </section>
-
-            <!-- Stats Dashboard -->
-            <section class="stats-section">
-                <div class="stat-card">
-                    <div class="stat-value" id="totalExercises">0</div>
-                    <div class="stat-label">Total Exercises</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="totalSets">0</div>
-                    <div class="stat-label">Total Sets</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="totalReps">0</div>
-                    <div class="stat-label">Total Reps</div>
-                </div>
-            </section>
-
-            <!-- Workouts List -->
-            <section class="workouts-section">
-                <div class="section-header">
-                    <h2>Your Beast Sessions</h2>
-                    <button id="clearAllBtn" class="btn btn-danger btn-small">Clear All</button>
-                </div>
-                <div id="workoutsList" class="workouts-list">
-                    <div class="empty-state">
-                        <p>No workouts yet! Start crushing it! 💪</p>
+                    <div class="stat-item">
+                        <div class="stat-number" id="keepPercentage">0%</div>
+                        <div class="stat-name">Keep Rate</div>
                     </div>
                 </div>
-            </section>
-
-            <!-- Progress Chart -->
-            <section class="progress-section">
-                <h2>Your Progress Journey</h2>
-                <div id="progressChart" class="progress-chart">
-                    <p>Add exercises to see your progress!</p>
-                </div>
-            </section>
-        </div>
-    </main>
+            </div>
+        </main>
+    </div>
 
     <script src="script.js"></script>
 </body>
