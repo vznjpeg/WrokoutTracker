@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Distraction Blocker</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎬 YouTube Blocker</h1>
+            <p class="subtitle">Stay focused & distraction-free!</p>
+        </header>
+
+        <div class="controls">
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">🏠</span>
+                        <span class="toggle-label">Hide Home Feed</span>
+                    </div>
+                    <input type="checkbox" id="hideHomeFeed" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">📋</span>
+                        <span class="toggle-label">Hide Sidebar</span>
+                    </div>
+                    <input type="checkbox" id="hideSidebar" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">🎥</span>
+                        <span class="toggle-label">Hide End Screen Feed</span>
+                    </div>
+                    <input type="checkbox" id="hideEndScreenFeed" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">🎞️</span>
+                        <span class="toggle-label">Hide End Screen Cards</span>
+                    </div>
+                    <input type="checkbox" id="hideEndScreenCards" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">📱</span>
+                        <span class="toggle-label">Hide Shorts</span>
+                    </div>
+                    <input type="checkbox" id="hideShorts" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">💬</span>
+                        <span class="toggle-label">Hide Comments</span>
+                    </div>
+                    <input type="checkbox" id="hideComments" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">🛍️</span>
+                        <span class="toggle-label">Hide Merch & Tickets</span>
+                    </div>
+                    <input type="checkbox" id="hideMerch" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">🔥</span>
+                        <span class="toggle-label">Hide Explore & Trending</span>
+                    </div>
+                    <input type="checkbox" id="hideTrending" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">▶️</span>
+                        <span class="toggle-label">Disable Autoplay</span>
+                    </div>
+                    <input type="checkbox" id="disableAutoplay" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">📝</span>
+                        <span class="toggle-label">Disable Annotations</span>
+                    </div>
+                    <input type="checkbox" id="disableAnnotations" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <label class="toggle-item">
+                    <div class="toggle-header">
+                        <span class="toggle-icon">🔔</span>
+                        <span class="toggle-label">Hide Subscriptions</span>
+                    </div>
+                    <input type="checkbox" id="hideSubscriptions" class="toggle-checkbox">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button id="resetBtn" class="reset-button">↻ Reset All</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
